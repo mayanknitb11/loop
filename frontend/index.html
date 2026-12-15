@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slot Booking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Clinic Slot Booking</h1>
+    <p class="sub">Simple demo: login with username, pick clinic, hold slot, mock payment, confirm booking.</p>
+
+    <div id="errorBox" class="error hidden"></div>
+    <div id="infoBox" class="info hidden"></div>
+
+    <!-- Login -->
+    <section class="card">
+      <h2>1. Login (username only)</h2>
+      <div class="row">
+        <input id="usernameInput" type="text" placeholder="Enter username (e.g. mayank)" />
+        <button id="loginBtn">Login</button>
+        <button id="logoutBtn" class="secondary">Switch User</button>
+      </div>
+      <div id="currentUser" class="muted">Not logged in.</div>
+    </section>
+
+    <!-- Clinics -->
+    <section class="card">
+      <h2>2. Select Clinic</h2>
+      <div class="row">
+        <button id="loadClinicsBtn">Load Clinics</button>
+      </div>
+      <div id="clinicsList" class="list"></div>
+    </section>
+
+    <!-- Slots -->
+    <section class="card">
+      <h2>3. Select Date & Slot</h2>
+      <div class="muted" id="selectedClinicLabel">No clinic selected.</div>
+      <div class="row">
+        <label for="dateInput">Date:</label>
+        <input id="dateInput" type="date" />
+        <button id="loadSlotsBtn">Load Slots</button>
+      </div>
+      <div id="slotsList" class="slots"></div>
+    </section>
+
+    <!-- Payment -->
+    <section class="card" id="paymentSection">
+      <h2>4. Payment (Mock)</h2>
+      <div id="paymentIdle" class="muted">Select an OPEN slot to proceed to payment.</div>
+      <div id="paymentBox" class="hidden">
+        <div class="item">
+          <div><strong>Booking Hold Created</strong></div>
+          <div class="small" id="paymentBookingRef"></div>
+          <div class="small" id="paymentSlotInfo"></div>
+          <div class="small" id="paymentHoldInfo"></div>
+          <div class="small" style="margin-top:8px; color:#92400e;">
+            Slot is locked (Redis TTL). If you don't complete payment before TTL expires, the hold is released automatically.
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button id="paySuccessBtn" class="success">Mock Pay: SUCCESS</button>
+          <button id="payFailBtn" class="danger">Mock Pay: FAIL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Bookings -->
+    <section class="card">
+      <h2>5. My Bookings</h2>
+      <div class="row">
+        <button id="loadBookingsBtn">Refresh My Bookings</button>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Current</h3>
+          <div id="currentBookings" class="list"></div>
+        </div>
+        <div>
+          <h3>Past / Cancelled / Failed</h3>
+          <div id="pastBookings" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
